@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Actor Role Assistant</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Actor Role Assistant · MVP</p>
+        <h1>Script context understanding and role-state visualization assistant for actors</h1>
+        <p class="subtitle">Upload a script, select a scene and a character, then generate a role-state card, line intention notes, an emotion curve, and actor-focused Q&A.</p>
+        <p><a class="language-link" href="/">中文版</a></p>
+      </div>
+      <div class="status-pill" id="aiStatus">Checking AI status…</div>
+    </header>
+
+    <main class="layout">
+      <section class="panel input-panel">
+        <h2>1. Upload or paste a script</h2>
+        <label class="file-drop">
+          <input id="scriptFile" type="file" accept=".txt,.md,.fountain,.script" />
+          <span>Choose a text script file</span>
+          <small>MVP supports TXT, Markdown, and Fountain-style text</small>
+        </label>
+        <textarea id="scriptText" placeholder="You can also paste a script here. Recommended format:&#10;Scene 1 Living Room Night&#10;Maya: You're home early.&#10;Ethan: Traffic was light."></textarea>
+        <div class="actions">
+          <button id="parseBtn">Parse Script</button>
+          <button class="secondary" id="sampleBtn">Load Sample</button>
+        </div>
+      </section>
+
+      <section class="panel selectors">
+        <h2>2. Choose scene and character</h2>
+        <div class="field">
+          <label for="sceneSelect">Scene</label>
+          <select id="sceneSelect"></select>
+        </div>
+        <div class="field">
+          <label for="characterSelect">Character</label>
+          <select id="characterSelect"></select>
+        </div>
+        <button id="analyzeBtn">Generate Role State</button>
+        <p class="hint">Tip: set <code>DASHSCOPE_API_KEY</code> to enable Qwen analysis; otherwise the app uses local heuristic analysis.</p>
+      </section>
+
+      <section class="panel scene-panel">
+        <h2>Current Scene Script</h2>
+        <div id="sceneMeta" class="meta">Not parsed yet</div>
+        <div id="sceneText" class="script-view"></div>
+      </section>
+
+      <section class="panel state-card">
+        <h2>Role-State Card</h2>
+        <div id="stateCard" class="empty">Waiting for analysis.</div>
+      </section>
+
+      <section class="panel">
+        <h2>Key Line Intention Notes</h2>
+        <div id="lineIntentions" class="line-list empty">Waiting for analysis.</div>
+      </section>
+
+      <section class="panel">
+        <h2>Emotion Curve</h2>
+        <canvas id="emotionCanvas" width="900" height="320"></canvas>
+        <div id="emotionLegend" class="emotion-legend"></div>
+      </section>
+
+      <section class="panel qa-panel">
+        <h2>Actor Q&A Assistant</h2>
+        <div class="quick-questions">
+          <button data-question="What is my objective in this scene?">My Objective?</button>
+          <button data-question="Where does this emotion come from?">Emotion Source?</button>
+          <button data-question="What is my relationship with the other character right now?">Relationship?</button>
+          <button data-question="What is my final state at the end of the scene?">Ending State?</button>
+        </div>
+        <div class="ask-row">
+          <input id="questionInput" placeholder="For example: Why do I say this line?" />
+          <button id="askBtn">Ask</button>
+        </div>
+        <div id="answerBox" class="answer empty">Waiting for a question.</div>
+      </section>
+    </main>
+
+    <script src="/app-en.js"></script>
+  </body>
+</html>

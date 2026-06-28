@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>演员角色状态辅助系统</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Actor Role Assistant · MVP</p>
+        <h1>面向演员的剧本情境理解与角色状态可视化辅助系统</h1>
+        <p class="subtitle">上传剧本，选择一场戏和一个角色，生成角色状态卡、台词意图、情绪曲线，并直接向系统提问。</p>
+        <p><a class="language-link" href="/index-en.html">English Version</a></p>
+      </div>
+      <div class="status-pill" id="aiStatus">检测 AI 状态中…</div>
+    </header>
+
+    <main class="layout">
+      <section class="panel input-panel">
+        <h2>1. 上传或粘贴剧本</h2>
+        <label class="file-drop">
+          <input id="scriptFile" type="file" accept=".txt,.md,.fountain,.script" />
+          <span>选择文本剧本文件</span>
+          <small>第一版支持 TXT / Markdown / Fountain 风格文本</small>
+        </label>
+        <textarea id="scriptText" placeholder="也可以直接把剧本粘贴到这里。建议格式：&#10;第一场  客厅 夜&#10;林夏：你回来得挺早啊。&#10;周远：路上没什么车。"></textarea>
+        <div class="actions">
+          <button id="parseBtn">解析剧本</button>
+          <button class="secondary" id="sampleBtn">载入示例</button>
+        </div>
+      </section>
+
+      <section class="panel selectors">
+        <h2>2. 选择场景与角色</h2>
+        <div class="field">
+          <label for="sceneSelect">场景</label>
+          <select id="sceneSelect"></select>
+        </div>
+        <div class="field">
+          <label for="characterSelect">角色</label>
+          <select id="characterSelect"></select>
+        </div>
+        <button id="analyzeBtn">生成角色状态</button>
+        <p class="hint">提示：如果设置了 <code>DASHSCOPE_API_KEY</code>，系统会调用通义千问；否则使用本地启发式分析。</p>
+      </section>
+
+      <section class="panel scene-panel">
+        <h2>当前场景剧本</h2>
+        <div id="sceneMeta" class="meta">尚未解析</div>
+        <div id="sceneText" class="script-view"></div>
+      </section>
+
+      <section class="panel state-card">
+        <h2>角色状态卡</h2>
+        <div id="stateCard" class="empty">等待生成分析。</div>
+      </section>
+
+      <section class="panel">
+        <h2>关键台词意图标注</h2>
+        <div id="lineIntentions" class="line-list empty">等待生成分析。</div>
+      </section>
+
+      <section class="panel">
+        <h2>情绪变化曲线</h2>
+        <canvas id="emotionCanvas" width="900" height="320"></canvas>
+        <div id="emotionLegend" class="emotion-legend"></div>
+      </section>
+
+      <section class="panel qa-panel">
+        <h2>演员提问助手</h2>
+        <div class="quick-questions">
+          <button data-question="我这一场的目标是什么？">我的目标？</button>
+          <button data-question="我为什么会有这个情绪？">情绪来源？</button>
+          <button data-question="我和对方现在是什么关系？">人物关系？</button>
+          <button data-question="我最后为什么沉默或停顿？">结尾状态？</button>
+        </div>
+        <div class="ask-row">
+          <input id="questionInput" placeholder="例如：我为什么说这句台词？" />
+          <button id="askBtn">提问</button>
+        </div>
+        <div id="answerBox" class="answer empty">等待提问。</div>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

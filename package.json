@@ -1,0 +1,24 @@
+{
+  "name": "actor-role-assistant",
+  "version": "0.1.0",
+  "description": "A script context understanding and role-state visualization assistant for actors.",
+  "private": false,
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "check": "node --check server.js && node --check public/app.js && node --check public/app-en.js"
+  },
+  "keywords": [
+    "acting",
+    "script-analysis",
+    "role-state",
+    "subtext",
+    "qwen",
+    "dashscope"
+  ],
+  "author": "",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  }
+}
